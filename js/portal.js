@@ -1151,7 +1151,7 @@ const Portal = {
                 <div class="pax-field"><span class="pax-field-label">Issued by</span><span class="pax-field-value">${p.passportCountry || '\u2014'}</span></div>
                 <div class="pax-field"><span class="pax-field-label">Passport Issued</span><span class="pax-field-value">${p.passportIssueDate ? Portal._fmtDate(p.passportIssueDate) : '\u2014'}</span></div>
                 <div class="pax-field"><span class="pax-field-label">Passport Expiry</span><span class="pax-field-value">${p.passportExpiry ? Portal._fmtDate(p.passportExpiry) : '\u2014'}</span></div>
-                <div class="pax-field"><span class="pax-field-label">Email</span><span class="pax-field-value">${Portal._escapeHtml(p.email || '\u2014')}</span></div>
+                ${Portal._portalMode === 'family' ? `<div class="pax-field"><span class="pax-field-label">Email</span><span class="pax-field-value">${Portal._escapeHtml(p.email || '\u2014')}</span></div>` : ''}
                 <div class="pax-field"><span class="pax-field-label">Mobile</span><span class="pax-field-value">${Portal._escapeHtml(p.mobile || '\u2014')}</span></div>
                 <div class="pax-field"><span class="pax-field-label">Dietary</span><span class="pax-field-value">${p.dietary || '\u2014'}</span></div>
                 <div class="pax-field full-width"><span class="pax-field-label">Medical Info</span><span class="pax-field-value">${p.medical || '\u2014'}</span></div>
