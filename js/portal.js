@@ -3007,7 +3007,8 @@ const Portal = {
         ${stepRows}
         <p style="font-size:0.9rem;color:var(--gray-600);margin:0.7rem 0 0.8rem">Still to pay by ${Portal._fmtDate(n.next.due)}: <strong style="color:var(--navy)">${fmt(n.nextLeft)}</strong></p>
         <div style="display:flex;flex-direction:column;gap:0.6rem">
-          ${cardUrl ? `<a href="${Portal._escapeAttr(cardUrl)}" target="_blank" rel="noopener" style="display:block;text-align:center;padding:0.7rem 1rem;background:var(--navy);color:white;border-radius:var(--radius-lg);text-decoration:none;font-weight:600;font-size:0.9rem">Pay any amount by card</a>
+          ${cardUrl ? `<div style="background:#FEF3C7;border:1px solid #F59E0B;border-radius:var(--radius-lg);padding:0.7rem 0.9rem;font-size:0.88rem;color:#78350F"><strong>Paying by card? Choose EUR first.</strong> The card page may open in US dollars ($). Tap the <strong>EUR</strong> button before you type the amount. If you type it in dollars, your payment will be about 10% short.</div>
+          <a href="${Portal._escapeAttr(cardUrl)}" target="_blank" rel="noopener" style="display:block;text-align:center;padding:0.7rem 1rem;background:var(--navy);color:white;border-radius:var(--radius-lg);text-decoration:none;font-weight:600;font-size:0.9rem">Pay any amount by card</a>
           <p style="font-size:0.8rem;color:var(--gray-500);margin:0">On the card page, type the amount you want to pay <strong>in euros</strong> (minimum ${fmt(Portal.CARD_ANY_MIN)}). Your card converts it from dollars. Card payments show here automatically within a few minutes.${n.nextLeft < Portal.CARD_ANY_MIN ? ` For less than ${fmt(Portal.CARD_ANY_MIN)}, please use Wise or a bank transfer.` : ''}</p>` : ''}
           ${wiseOn ? `
           <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap">
